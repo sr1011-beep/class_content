@@ -1,0 +1,4 @@
+1. java의 랜덤값 발생
+- Random class 사용
+  간단하게 사용하려면 Math.random() 메소드 사용
+  0.0 <= Math.random() < 1.0 실수 값 발생

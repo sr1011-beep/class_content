@@ -25,10 +25,28 @@
 
     기본적으로 synchronized 문법은 thread 클래스가 아닌곳에서도 사용이 가능. thread에 클래스의 run메소드에서만 사용되는 것이 아님에 유의할 것!!!
 
+    * 메소드에 synchronized 처리를 할 경우에는
+      메소드 전체를 synchronized (this) { } 처리 해준거라 보면 됨
+
+      public void synchronized add( ) { }
+      == public void add() {
+                synchronized(this) {
+                }
+      }
+
     * sleep() 메소드 실행시에는 열쇠를 가지고 자러감!!
     (열쇠를 반납하지 않음)
 
 => 자 근데 동기화 처리를 했더니 공정하게 스레드 동작이 되지 않는 문제가 발생한다. 비공정성 문제(사실 이건 개발자 잘못..)
 
 3. thread 동기화 처리로 인해 발생하는 비공정성 문제 해결
-    - 비공정성 문제 해결을 위해
+    - 비공정성 문제 해결을 위해 wait(), notify() 메소드를 이용 Thread를 적절히 제어 해준다.
+    - wait() : 열쇠를 반납하고!!!! 대기 상태로 보내짐
+               synchronized 블럭안에서 사용이 가능
+            (왜냐하면 열쇠를 가지고 있다는게 전제되어져야 하므로)
+
+    - notify() : 대기상태에 있는 thread중 하나를 ready 상태로 보냄
+
+    - notifyAll() : 대기상태에 있는 모든 thread를 ready 상태로 보냄
+
+*주의 : wait(), notify(), notifyAll, Object 클래스에 정의되어 있는 메소드임,     thread 클래스에 정의된
