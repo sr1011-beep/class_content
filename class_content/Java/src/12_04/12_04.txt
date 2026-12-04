@@ -1,0 +1,15 @@
+* 중간고사 이후 줄거리
+
+abstract method / abstract class
+3대 생략 요소
+자바에서 IO(Input/Output) 코드 (IOEx <- 통째로)
+GC는? 뭔가?
+character-set
+예외 처리
+
+Thread는 뭔가? 왜 쓰나? Thread 사용을 위한 문법 2가지
+Thread 동기화 처리
+wait(), notify()
+
+자바 주요 키워드
+  - class, object, this, super, overriding
